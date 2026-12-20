@@ -7,3 +7,10 @@
 # vulnerable path is not reachable. Fixed in 3.0.13-0ubuntu3.16, but Microsoft has not yet republished the base
 # image (the tag still resolves to the digest pinned in Containerfile). Remove when Dependabot bumps that digest.
 CVE-2026-84782 exp:2026-10-16
+
+# libc6 2.39-0ubuntu8.12 in mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled — privilege escalation in AT_SECURE
+# (setuid/setgid) programs via the OUTPUT_CHARSET environment variable. OneShot runs as a non-root user and the
+# chiseled image ships no shell or utilities, so there is no setuid program for an attacker to exploit. Fixed in
+# 2.39-0ubuntu8.13, but the base image (pinned by digest in Containerfile) has not yet been republished with it.
+# Remove when Dependabot bumps that digest to an image that carries the fix.
+CVE-2026-136270 exp:2027-01-19

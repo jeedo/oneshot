@@ -261,5 +261,4 @@ Each suppression lives in `.trivyignore` with a reason and an `exp:` date, so it
 
 | Finding | Expires | Justification |
 |---------|---------|---------------|
-| CVE-2026-84782 (`openssl`, `libssl3t64` 3.0.13-0ubuntu3.15) | 2026-10-16 | Information disclosure via DTLS handshake retransmission. The app uses Kestrel over HTTP/TLS only and never speaks DTLS, so the path is unreachable. The fix (3.0.13-0ubuntu3.16) is not yet in the chiseled base image, which has no package manager to patch it. Remove the entry when Dependabot bumps the `Containerfile` base digest to an image that carries the fix. |
 | CVE-2026-136270 (`libc6` 2.39-0ubuntu8.12) | 2027-01-19 | Privilege escalation in AT_SECURE (setuid/setgid) programs via the `OUTPUT_CHARSET` environment variable. The app runs as a non-root user and the chiseled base image contains no shell or utilities, so there is no setuid program to abuse. The fix (2.39-0ubuntu8.13) is not yet in the base image, which has no package manager to patch it. Remove the entry when Dependabot bumps the `Containerfile` base digest to an image that carries the fix. |

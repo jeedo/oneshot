@@ -43,7 +43,7 @@ RUN dotnet publish src/OneShot.Web/OneShot.Web.csproj \
     --output /app/publish \
     -p:DebugType=none
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:bcdfe6b8e923ad3d05f01dfa805ab97c99d742823ce030856002a6db38122712 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb AS final
 
 WORKDIR /app
 COPY --from=build /app/publish .
